@@ -248,7 +248,7 @@ h5 { font-size: var(--font-size-md); }
 .navbar__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .navbar__link {
@@ -1874,6 +1874,12 @@ h5 { font-size: var(--font-size-md); }
 
   .quote-block {
     padding: var(--space-xl) var(--space-md);
+    padding-top: var(--space-2xl);
+  }
+
+  .quote-block::before {
+    font-size: 72px;
+    top: 4px;
   }
 
   .quote-block__text {
