@@ -30,6 +30,7 @@ function ChakraBottomSheet({ chakra, onClose }: ChakraBottomSheetProps) {
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef<{ y: number; time: number } | null>(null);
   const [visible, setVisible] = useState(false);
+  const scrollY = useRef(0);
 
   // Animate in when chakra changes
   useEffect(() => {
@@ -44,14 +45,30 @@ function ChakraBottomSheet({ chakra, onClose }: ChakraBottomSheetProps) {
     }
   }, [chakra]);
 
-  // Lock body scroll when open
+  // Lock page scroll when open, restore position on close
   useEffect(() => {
     if (chakra) {
+      scrollY.current = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY.current}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
       document.body.style.overflow = 'hidden';
     } else {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
       document.body.style.overflow = '';
+      window.scrollTo(0, scrollY.current);
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.overflow = '';
+    };
   }, [chakra]);
 
   const dismiss = () => {
@@ -96,6 +113,7 @@ function ChakraBottomSheet({ chakra, onClose }: ChakraBottomSheetProps) {
     <div
       className={`bottom-sheet-overlay ${visible ? 'bottom-sheet-overlay--visible' : ''}`}
       onClick={dismiss}
+      onTouchMove={(e) => e.preventDefault()}
     >
       <div
         ref={sheetRef}
