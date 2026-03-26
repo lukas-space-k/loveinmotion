@@ -1249,6 +1249,111 @@ h5 { font-size: var(--font-size-md); }
   gap: 10px;
 }
 
+/* --- Chakra Bottom Sheet (mobile) --- */
+.bottom-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 1000;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.bottom-sheet-overlay--visible {
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+}
+
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-white);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+  max-height: 70vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bottom-sheet__handle {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+.bottom-sheet__handle-bar {
+  width: 36px;
+  height: 4px;
+  background: var(--color-text-light);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+.bottom-sheet__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 8px;
+}
+
+.bottom-sheet__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bottom-sheet__title-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.bottom-sheet__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-dark);
+  line-height: 1.2;
+}
+
+.bottom-sheet__sanskrit {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.bottom-sheet__bija {
+  font-size: 32px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.bottom-sheet__content {
+  padding: 8px 24px 32px;
+}
+
+.bottom-sheet__position {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.bottom-sheet__position-label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.bottom-sheet__description {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
 /* --- Gallery Grid (Instagram Embeds) --- */
 .gallery-grid {
   display: grid;
@@ -1690,40 +1795,21 @@ h5 { font-size: var(--font-size-md); }
     min-height: 180px;
   }
 
-  /* Chakra explorer (Chakras page) — stack vertically */
+  /* Chakra explorer (Chakras page) — stack vertically, no accordions */
   .chakra-explorer {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
 
+  .chakra-accordions {
+    display: none;
+  }
+
   .body-silhouette {
     position: relative;
     top: auto;
-    max-width: 280px;
+    max-width: 320px;
     margin: 0 auto;
-    order: -1;
-  }
-
-  /* Accordion sizing */
-  .chakra-accordion__header {
-    padding: 14px 16px;
-    gap: var(--space-sm);
-  }
-
-  .chakra-accordion__name {
-    font-size: 16px;
-  }
-
-  .chakra-accordion__sanskrit {
-    font-size: 12px;
-  }
-
-  .chakra-accordion__bija {
-    font-size: 22px;
-  }
-
-  .chakra-accordion__content {
-    padding: 0 16px 16px 48px;
   }
 
   /* Body silhouette point labels — show below dot on mobile */
