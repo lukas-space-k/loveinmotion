@@ -1,0 +1,1814 @@
+/* ============================================
+   LoveInMotion Design System
+   Based on Awwwards Vibrant Wellness aesthetic
+   ============================================ */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* --- CSS Custom Properties --- */
+:root {
+  /* Colors */
+  --color-dark: #2A2118;
+  --color-dark-soft: #3D3228;
+  --color-text: #2A2118;
+  --color-text-muted: #666666;
+  --color-text-light: #999999;
+
+  --color-accent: #FA5D29;
+  --color-accent-hover: #FF602C;
+  --color-blue: #49B3FC;
+  --color-green: #AAEEC4;
+  --color-purple: #502BD8;
+
+  --color-bg: #F5F0E8;
+  --color-bg-alt: #E8DCC8;
+  --color-white: #FFFFFF;
+
+  /* Earthy-warm palette */
+  --color-terracotta: #C4654A;
+  --color-sand: #E8DCC8;
+  --color-olive: #6B7A5E;
+  --color-warm-cream: #F5F0E8;
+  --color-earth-dark: #2A2118;
+  --color-gold: #D4A853;
+
+  /* Chakra colors — matched to Instagram graphics */
+  --chakra-root: #E53935;
+  --chakra-sacral: #F5A623;
+  --chakra-solar: #F5C518;
+  --chakra-heart: #66BB6A;
+  --chakra-throat: #29B6F6;
+  --chakra-third-eye: #5C3D99;
+  --chakra-crown: #9C27B0;
+
+  /* Typography */
+  --font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 14px;
+  --font-size-md: 18px;
+  --font-size-lg: 22px;
+  --font-size-xl: clamp(28px, 4vw, 48px);
+  --font-size-2xl: clamp(36px, 5vw, 64px);
+  --font-size-hero: clamp(48px, 8vw, 120px);
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --gutter: 20px;
+  --inner-width: 1816px;
+  --container-padding: 52px;
+
+  /* Borders */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-base: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* --- Layout --- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--inner-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--gutter);
+  }
+}
+
+/* --- Grid System --- */
+.grid {
+  display: grid;
+  gap: var(--gutter);
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-auto {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+@media (max-width: 768px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--font-size-hero); font-weight: var(--font-weight-black); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-md); }
+
+.text-muted { color: var(--color-text-muted); }
+.text-light { color: var(--color-text-light); }
+.text-accent { color: var(--color-accent); }
+.text-sm { font-size: var(--font-size-xs); }
+.text-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --- Navbar --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-bg-alt);
+  backdrop-filter: blur(12px);
+  background: rgba(245, 240, 232, 0.92);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.navbar__logo {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  letter-spacing: -0.03em;
+  color: var(--color-dark);
+  transition: opacity var(--transition-base);
+}
+
+.navbar__logo:hover {
+  opacity: 0.7;
+  color: var(--color-dark);
+}
+
+.navbar__logo span {
+  color: var(--color-accent);
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.navbar__link {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  transition: color var(--transition-base);
+  position: relative;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width var(--transition-base);
+}
+
+.navbar__link:hover {
+  color: var(--color-text);
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  width: 100%;
+}
+
+.navbar__link--active {
+  color: var(--color-text);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 12px 28px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn-accent:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-white);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(250, 93, 41, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-dark);
+  border: 1.5px solid var(--color-bg-alt);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-dark);
+  color: var(--color-dark);
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 8px 20px;
+  font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+  padding: 16px 40px;
+  font-size: var(--font-size-md);
+}
+
+/* --- Hero Section --- */
+.hero {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__title {
+  margin-bottom: var(--space-lg);
+  color: var(--color-dark);
+}
+
+.hero__title span {
+  color: var(--color-accent);
+}
+
+.hero__subtitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  max-width: 560px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: all var(--transition-base);
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-bg-alt);
+}
+
+.card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: var(--space-lg);
+}
+
+.card__icon--accent { background: rgba(250, 93, 41, 0.1); color: var(--color-accent); }
+.card__icon--blue { background: rgba(73, 179, 252, 0.1); color: var(--color-blue); }
+.card__icon--green { background: rgba(170, 238, 196, 0.2); color: #3a9e5e; }
+.card__icon--purple { background: rgba(80, 43, 216, 0.1); color: var(--color-purple); }
+
+.card__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-sm);
+}
+
+.card__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* --- Section --- */
+.section {
+  padding: var(--space-3xl) 0;
+}
+
+.section__header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.section__label {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.section__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+}
+
+.section__subtitle {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+  max-width: 520px;
+  margin: var(--space-md) auto 0;
+}
+
+/* --- Status Badge --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.badge--success {
+  background: rgba(170, 238, 196, 0.2);
+  color: #2d7a4a;
+}
+
+.badge--error {
+  background: rgba(250, 93, 41, 0.1);
+  color: var(--color-accent);
+}
+
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.badge--success .badge__dot { background: #2d7a4a; }
+.badge--error .badge__dot { background: var(--color-accent); }
+
+/* --- Stats --- */
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xl);
+  padding: var(--space-2xl) 0;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat__value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-black);
+  color: var(--color-dark);
+  letter-spacing: -0.03em;
+}
+
+.stat__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: var(--space-xs);
+}
+
+/* --- Dark Section --- */
+.section--dark {
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.section--dark .section__title { color: var(--color-white); }
+.section--dark .section__subtitle { color: rgba(255, 255, 255, 0.6); }
+.section--dark .card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.section--dark .card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.section--dark .card__text { color: rgba(255, 255, 255, 0.6); }
+.section--dark .card__title { color: var(--color-white); }
+.section--dark .quote-block__text { color: var(--color-white); }
+.section--dark .quote-block__author { color: var(--color-sand); }
+.section--dark .quote-block__source { color: rgba(255, 255, 255, 0.5); }
+.section--dark .quote-block::before { color: rgba(255, 255, 255, 0.1); }
+
+/* --- Quote with Image --- */
+.quote-with-image {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.quote-with-image__photo {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.quote-with-image__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  opacity: 0.85;
+  transition: all var(--transition-slow);
+}
+
+.quote-with-image__photo img:hover {
+  filter: grayscale(70%);
+  opacity: 1;
+}
+
+.quote-with-image__content {
+  flex: 1;
+}
+
+.quote-with-image__content .quote-block {
+  text-align: left;
+  padding: var(--space-xl) 0;
+}
+
+.quote-with-image__content .quote-block::before {
+  left: 0;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .quote-with-image {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .quote-with-image__photo {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+  }
+  .quote-with-image__content .quote-block {
+    text-align: center;
+  }
+  .quote-with-image__content .quote-block::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Footer --- */
+.footer {
+  padding: var(--space-2xl) 0 var(--space-xl);
+  border-top: 1px solid var(--color-bg-alt);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer__copy {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+}
+
+.footer__links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.footer__link {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  transition: color var(--transition-base);
+}
+
+.footer__link:hover {
+  color: var(--color-accent);
+}
+
+/* --- Event Card --- */
+.event-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: all var(--transition-base);
+  border: 1px solid var(--color-sand);
+  display: flex;
+  gap: var(--space-xl);
+  align-items: flex-start;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-terracotta);
+}
+
+.event-card__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 72px;
+  background: var(--color-earth-dark);
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.event-card__date-day {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-black);
+  line-height: 1;
+}
+
+.event-card__date-month {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.event-card__content {
+  flex: 1;
+}
+
+.event-card__type {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-sm);
+}
+
+.event-card__type--regular {
+  background: rgba(107, 122, 94, 0.12);
+  color: var(--color-olive);
+}
+
+.event-card__type--extended {
+  background: rgba(250, 93, 41, 0.1);
+  color: var(--color-accent);
+}
+
+.event-card__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-xs);
+  color: var(--color-earth-dark);
+}
+
+.event-card__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.event-card__meta span + span::before {
+  content: '\B7';
+  margin: 0 8px;
+}
+
+/* --- Chakra Card --- */
+.chakra-card {
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Sunburst radial background — matches Instagram graphics */
+.chakra-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.08) 0deg 5deg,
+    transparent 5deg 10deg
+  );
+  z-index: 0;
+  transition: transform var(--transition-slow);
+}
+
+/* Soft radial glow in center */
+.chakra-card::after {
+  content: '';
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.chakra-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+
+.chakra-card:hover::before {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.chakra-card__symbol {
+  position: relative;
+  z-index: 1;
+  width: 60%;
+  max-width: 180px;
+  aspect-ratio: 1;
+  margin-bottom: var(--space-md);
+}
+
+.chakra-card__symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+/* Fallback when no image — decorative CSS mandala */
+.chakra-card__symbol--fallback {
+  border: 3px solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.chakra-card__symbol--fallback::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+}
+
+.chakra-card__symbol--fallback::after {
+  content: '';
+  position: absolute;
+  inset: 20%;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+}
+
+.chakra-card__bija {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.chakra-card__info {
+  position: relative;
+  z-index: 1;
+}
+
+.chakra-card__number {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+
+.chakra-card__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 2px;
+  letter-spacing: -0.01em;
+}
+
+.chakra-card__sanskrit {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+  opacity: 0.8;
+  font-style: italic;
+}
+
+.chakra-card__position {
+  font-size: var(--font-size-xs);
+  opacity: 0.65;
+  margin-top: var(--space-xs);
+}
+
+/* Detail view — larger card on Chakras page */
+.chakra-card--detail {
+  aspect-ratio: auto;
+  min-height: 320px;
+  padding: var(--space-xl);
+}
+
+.chakra-card--detail .chakra-card__symbol {
+  max-width: 140px;
+}
+
+.chakra-card--detail .chakra-card__description {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-sm);
+  opacity: 0.85;
+  line-height: 1.6;
+  margin-top: var(--space-md);
+  max-width: 280px;
+}
+
+/* --- Quote Block --- */
+.quote-block {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+  position: relative;
+}
+
+.quote-block::before {
+  content: '\201C';
+  font-size: 120px;
+  font-weight: var(--font-weight-black);
+  color: var(--color-sand);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+
+.quote-block__text {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-light);
+  color: var(--color-earth-dark);
+  max-width: 720px;
+  margin: 0 auto var(--space-lg);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.quote-block__author {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-terracotta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.quote-block__source {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* --- Body Silhouette (Chakra Map) --- */
+.chakra-explorer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.body-silhouette {
+  position: sticky;
+  top: 100px;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-sand);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.body-silhouette__container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Image wrapper — crops below hands, zooms in to upper body */
+.body-silhouette__image-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.body-silhouette__image {
+  width: 150%;
+  max-width: none;
+  flex-shrink: 0;
+  margin-top: -3%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Gradient fade at bottom — smooth blend to card bg */
+.body-silhouette__fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 35%,
+    rgba(255, 255, 255, 0.85) 65%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Energy channel — dashed vertical line through the chakras */
+.body-silhouette__channel {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: 2px;
+  height: 75%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-sand) 0px,
+    var(--color-sand) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Chakra point — positioned absolutely over image */
+.body-silhouette__point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+/* Outer glow */
+.body-silhouette__glow {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  opacity: 0.08;
+  transition: all 0.35s ease;
+}
+
+.body-silhouette__point--active .body-silhouette__glow {
+  width: 52px;
+  height: 52px;
+  opacity: 0.18;
+}
+
+/* Pulse ring */
+.body-silhouette__pulse-ring {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  opacity: 0.45;
+  animation: chakraPulseRing 2s ease-in-out infinite;
+}
+
+@keyframes chakraPulseRing {
+  0%, 100% {
+    width: 32px;
+    height: 32px;
+    opacity: 0.45;
+  }
+  50% {
+    width: 48px;
+    height: 48px;
+    opacity: 0.1;
+  }
+}
+
+/* Main dot */
+.body-silhouette__dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  opacity: 0.55;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+.body-silhouette__point--active .body-silhouette__dot {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+  box-shadow: 0 0 16px var(--point-color, rgba(0,0,0,0.2));
+}
+
+/* White core */
+.body-silhouette__core {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.45;
+  transition: all 0.3s ease;
+}
+
+.body-silhouette__point--active .body-silhouette__core {
+  width: 7px;
+  height: 7px;
+  opacity: 0.95;
+}
+
+/* Label */
+.body-silhouette__label {
+  position: absolute;
+  left: 32px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-family);
+  letter-spacing: 0.02em;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Chakra Accordion --- */
+.chakra-accordion {
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chakra-accordion:hover {
+  border-color: var(--chakra-color, var(--color-bg-alt));
+  box-shadow: var(--shadow-sm);
+}
+
+.chakra-accordion--active {
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+}
+
+.chakra-accordion__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 18px 22px;
+}
+
+.chakra-accordion__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 2px solid transparent;
+}
+
+.chakra-accordion--active .chakra-accordion__dot {
+  transform: scale(1.15);
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.chakra-accordion__title-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chakra-accordion__name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-earth-dark);
+  line-height: 1.2;
+}
+
+.chakra-accordion--active .chakra-accordion__name {
+  color: #fff;
+}
+
+.chakra-accordion__sanskrit {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.chakra-accordion--active .chakra-accordion__sanskrit {
+  color: rgba(255,255,255,0.75);
+}
+
+.chakra-accordion__bija {
+  font-size: 26px;
+  font-weight: var(--font-weight-bold);
+  opacity: 0.6;
+  flex-shrink: 0;
+  color: var(--chakra-color);
+}
+
+.chakra-accordion--active .chakra-accordion__bija {
+  color: #fff;
+  opacity: 0.85;
+}
+
+.chakra-accordion__chevron {
+  flex-shrink: 0;
+  color: var(--color-text-light);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.chakra-accordion--active .chakra-accordion__chevron {
+  transform: rotate(180deg);
+  color: rgba(255,255,255,0.7);
+}
+
+.chakra-accordion__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.chakra-accordion--active .chakra-accordion__body {
+  max-height: 220px;
+  transition: max-height 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.chakra-accordion__content {
+  padding: 0 22px 20px 58px;
+}
+
+.chakra-accordion__position {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.chakra-accordion--active .chakra-accordion__position {
+  color: rgba(255,255,255,0.65);
+}
+
+.chakra-accordion__position-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.chakra-accordion--active .chakra-accordion__position-label {
+  color: rgba(255,255,255,0.85);
+}
+
+.chakra-accordion__description {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.chakra-accordion--active .chakra-accordion__description {
+  color: rgba(255,255,255,0.8);
+}
+
+.chakra-accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --- Gallery Grid (Instagram Embeds) --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.instagram-embed-wrapper {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-sand);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-white);
+}
+
+.instagram-embed-iframe {
+  display: block;
+  width: 100%;
+  min-height: 500px;
+  border: none;
+}
+
+.gallery-empty {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* --- Philosophy Page --- */
+.philosophy-text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.philosophy-split {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.philosophy-split__image {
+  max-width: 340px;
+}
+
+.philosophy-split__image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.philosophy-split__content .philosophy-text {
+  text-align: left;
+}
+
+.philosophy-quotes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+/* --- Contact Section --- */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-xl);
+}
+
+.contact-item {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.contact-item__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-item__label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.contact-item__value {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-earth-dark);
+}
+
+/* --- Animations --- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.fade-in-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-in-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-in-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.fade-in-up-delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* --- Divider --- */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-bg-alt);
+  margin: var(--space-xl) 0;
+}
+
+/* ============================================
+   Mobile Hamburger Menu
+   ============================================ */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 110;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-earth-dark);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.navbar__hamburger--open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.navbar__hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+.navbar__hamburger--open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.navbar__overlay {
+  display: none;
+}
+
+.navbar__nav--mobile {
+  display: none;
+}
+
+/* --- Language Switcher (Desktop) --- */
+.lang-switcher {
+  position: relative;
+  margin-left: var(--space-sm);
+}
+
+.lang-switcher__trigger {
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  transition: background 0.2s ease;
+}
+
+.lang-switcher__trigger:hover {
+  background: rgba(196, 101, 74, 0.08);
+}
+
+.lang-switcher__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  min-width: 150px;
+  z-index: 50;
+  animation: fadeIn 0.15s ease;
+}
+
+.lang-switcher__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 10px 14px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+  transition: all 0.15s ease;
+}
+
+.lang-switcher__option:hover {
+  background: rgba(196, 101, 74, 0.06);
+  color: var(--color-earth-dark);
+}
+
+.lang-switcher__option--active {
+  color: var(--color-terracotta);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lang-switcher__flag {
+  font-size: 18px;
+}
+
+/* --- Language Switcher (Mobile) --- */
+.lang-switcher-mobile {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-sand);
+}
+
+.lang-switcher-mobile__btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.lang-switcher-mobile__btn:hover {
+  border-color: var(--color-terracotta);
+  color: var(--color-earth-dark);
+}
+
+.lang-switcher-mobile__btn--active {
+  border-color: var(--color-terracotta);
+  background: rgba(196, 101, 74, 0.08);
+  color: var(--color-terracotta);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ============================================
+   Responsive: Tablet & below (968px)
+   ============================================ */
+@media (max-width: 968px) {
+  /* Navbar: show hamburger, hide desktop nav */
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__nav--desktop {
+    display: none;
+  }
+
+  .navbar__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 33, 24, 0.4);
+    z-index: 99;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .navbar__nav--mobile {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    max-width: 80vw;
+    height: 100dvh;
+    background: var(--color-warm-cream);
+    padding: 80px 32px 32px;
+    gap: 8px;
+    z-index: 100;
+    transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+  }
+
+  .navbar__nav--open {
+    right: 0;
+  }
+
+  .navbar__mobile-link {
+    display: block;
+    padding: 12px 16px;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+  }
+
+  .navbar__mobile-link:hover,
+  .navbar__mobile-link--active {
+    color: var(--color-earth-dark);
+    background: rgba(196, 101, 74, 0.08);
+  }
+
+  .navbar__mobile-link--active {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-terracotta);
+  }
+}
+
+/* ============================================
+   Responsive: Mobile (max-width: 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  /* Root font sizing */
+  :root {
+    --font-size-hero: 42px;
+    --font-size-2xl: 28px;
+    --font-size-xl: 22px;
+  }
+
+  /* Navbar */
+  .navbar__inner {
+    height: 60px;
+  }
+
+  .navbar__logo {
+    font-size: var(--font-size-md);
+  }
+
+  /* Hero */
+  .hero {
+    padding: var(--space-2xl) 0;
+  }
+
+  .hero__subtitle {
+    font-size: 16px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  /* Sections */
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .section__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .section__subtitle {
+    font-size: 15px;
+  }
+
+  /* Event cards */
+  .event-card {
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .event-card__date {
+    flex-direction: row;
+    width: auto;
+    min-width: unset;
+    height: auto;
+    padding: 8px 16px;
+    gap: 8px;
+  }
+
+  .event-card__title {
+    font-size: 16px;
+  }
+
+  /* Contact */
+  .contact-info {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Footer */
+  .footer__inner {
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+  }
+
+  .footer__links {
+    justify-content: center;
+  }
+
+  /* Chakra cards (home page teaser) */
+  .chakra-card {
+    aspect-ratio: 16 / 10;
+    min-height: 180px;
+  }
+
+  /* Chakra explorer (Chakras page) — stack vertically */
+  .chakra-explorer {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .body-silhouette {
+    position: relative;
+    top: auto;
+    max-width: 280px;
+    margin: 0 auto;
+    order: -1;
+  }
+
+  /* Accordion sizing */
+  .chakra-accordion__header {
+    padding: 14px 16px;
+    gap: var(--space-sm);
+  }
+
+  .chakra-accordion__name {
+    font-size: 16px;
+  }
+
+  .chakra-accordion__sanskrit {
+    font-size: 12px;
+  }
+
+  .chakra-accordion__bija {
+    font-size: 22px;
+  }
+
+  .chakra-accordion__content {
+    padding: 0 16px 16px 48px;
+  }
+
+  /* Body silhouette point labels — show below dot on mobile */
+  .body-silhouette__label {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 28px;
+    font-size: 10px;
+  }
+
+  /* Gallery — 2 columns on tablet */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  /* Philosophy — stack on tablet */
+  .philosophy-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .philosophy-split__image {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .philosophy-split__content .philosophy-text {
+    text-align: center;
+  }
+}
+
+/* ============================================
+   Responsive: Small phones (max-width: 480px)
+   ============================================ */
+@media (max-width: 480px) {
+  :root {
+    --font-size-hero: 34px;
+    --font-size-2xl: 24px;
+    --font-size-xl: 20px;
+    --container-padding: 16px;
+    --gutter: 16px;
+  }
+
+  .hero {
+    padding: var(--space-xl) 0;
+  }
+
+  .btn-lg {
+    padding: 14px 32px;
+    font-size: 15px;
+  }
+
+  /* Quote with image */
+  .quote-with-image__photo {
+    width: 140px;
+    height: 140px;
+  }
+
+  .quote-block {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .quote-block__text {
+    font-size: 18px;
+  }
+
+  /* Stats */
+  .stats {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  /* Gallery — single column on mobile */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Event card */
+  .event-card {
+    padding: var(--space-md);
+  }
+
+  /* Contact map */
+  .contact-info {
+    gap: var(--space-md);
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "loveinmotion-seed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "@directus/sdk": "^18.0.0"
+  }
+}
