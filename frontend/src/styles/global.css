@@ -15,8 +15,8 @@
   --color-text-muted: #666666;
   --color-text-light: #999999;
 
-  --color-accent: #FA5D29;
-  --color-accent-hover: #FF602C;
+  --color-accent: #C27856;
+  --color-accent-hover: #B56A48;
   --color-blue: #49B3FC;
   --color-green: #AAEEC4;
   --color-purple: #502BD8;
@@ -316,7 +316,7 @@ h5 { font-size: var(--font-size-md); }
   background: var(--color-accent-hover);
   color: var(--color-white);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(250, 93, 41, 0.3);
+  box-shadow: 0 8px 24px rgba(194, 120, 86, 0.3);
 }
 
 .btn-outline {
@@ -400,7 +400,7 @@ h5 { font-size: var(--font-size-md); }
   margin-bottom: var(--space-lg);
 }
 
-.card__icon--accent { background: rgba(250, 93, 41, 0.1); color: var(--color-accent); }
+.card__icon--accent { background: rgba(194, 120, 86, 0.1); color: var(--color-accent); }
 .card__icon--blue { background: rgba(73, 179, 252, 0.1); color: var(--color-blue); }
 .card__icon--green { background: rgba(170, 238, 196, 0.2); color: #3a9e5e; }
 .card__icon--purple { background: rgba(80, 43, 216, 0.1); color: var(--color-purple); }
@@ -467,7 +467,7 @@ h5 { font-size: var(--font-size-md); }
 }
 
 .badge--error {
-  background: rgba(250, 93, 41, 0.1);
+  background: rgba(194, 120, 86, 0.1);
   color: var(--color-accent);
 }
 
@@ -696,7 +696,7 @@ h5 { font-size: var(--font-size-md); }
 }
 
 .event-card__type--extended {
-  background: rgba(250, 93, 41, 0.1);
+  background: rgba(194, 120, 86, 0.1);
   color: var(--color-accent);
 }
 
